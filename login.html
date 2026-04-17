@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Safety - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            /* Textures are a bit much for a simple login, so we use a dark semi-transparent panel on a real background */
+            --bg-overlay-color: rgba(0, 0, 0, 0.7);
+            /* Deep overlay for background */
+            --form-panel-bg: rgba(30, 30, 30, 0.9);
+            /* Dark semi-transparent panel for form */
+            --text-color: #ffffff;
+            --input-bg: rgba(50, 50, 50, 0.8);
+            --border-color: rgba(100, 100, 100, 0.5);
+            --accent-color: #0066cc;
+            /* Blue, like the Login button */
+            --focus-glow: 0 0 10px rgba(0, 102, 204, 0.6);
+            --icon-color: #a0a0a0;
+            --error-color: #F44336;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Placeholder for the background image. You must set this. */
+            background-image: linear-gradient(var(--bg-overlay-color), var(--bg-overlay-color)), url('imgcol.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        .login-container {
+            background: var(--form-panel-bg);
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            /* Slimmer for login than registration */
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+            position: relative;
+            text-align: left;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        label {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            color: var(--icon-color);
+            pointer-events: none;
+            font-size: 1.1rem;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 12px 12px 45px;
+            /* Extra padding for icon */
+            box-sizing: border-box;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--text-color);
+            font-size: 1rem;
+            appearance: none;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: var(--focus-glow);
+        }
+
+        /* Password visibility toggle icon */
+        .pass-toggle {
+            position: absolute;
+            right: 15px;
+            cursor: pointer;
+            color: var(--icon-color);
+            font-size: 1.1rem;
+        }
+
+        .btn-login {
+            display: block;
+            width: 100%;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-bottom: 15px;
+        }
+
+        .btn-login:hover {
+            background: #0055aa;
+        }
+
+        .forgot-password {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .forgot-password:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .register-link {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #bbb;
+        }
+
+        .register-link a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Basic modal styles for login feedback */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #2a2a2a;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            color: #eee;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-modal:hover {
+            color: #fff;
+        }
+
+        /* Responsiveness */
+        @media screen and (max-width: 480px) {
+            .login-container {
+                padding: 25px;
+                margin: 20px;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+        <h2>Already Registered? Login</h2>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required
+                        minlength="6">
+                    <i class="fas fa-eye-slash pass-toggle" id="togglePassword"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-login">Login</button>
+            <a href="#" class="forgot-password">Forgot password?</a>
+
+            <div class="register-link">
+                Don't have an account? <a href="#">Register here</a>
+            </div>
+        </form>
+    </div>
+
+    <div id="feedbackModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div id="modalBody">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. JS: Password Visibility Toggle ---
+        const togglePassword = document.querySelector('#togglePassword');
+        const passwordInput = document.querySelector('#password');
+
+        togglePassword.addEventListener('click', function (e) {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        // --- 2. JS: Handling Login and connecting to Google Sheets backend ---
+        /*
+          Backend Setup for Login:
+          1.  You must have a Google Sheet with a sheet named 'Sheet1' (or whatever you set below).
+          2.  This sheet must have 'email' and 'password' columns, containing the registered data from your signup page.
+          3.  Paste the following Apps Script (Extensions > Apps Script in the sheet).
+              IMPORTANT: This is a simplistic method that compares strings. In a production app,
+              passwords should never be stored in plain text and should be hashed/salted. 
+              This setup is for a 'temporary' backend as requested.
+
+                /******************************************
+                var sheetName = 'Sheet1'; // Name of the sheet with user data
+                var scriptProp = PropertiesService.getScriptProperties();
+
+                function setup() {
+                  var doc = SpreadsheetApp.getActiveSpreadsheet();
+                  scriptProp.setProperty('key', doc.getId());
+                }
+
+                function doPost(e) {
+                  try {
+                    var doc = SpreadsheetApp.openById(scriptProp.getProperty('key'));
+                    var sheet = doc.getSheetByName(sheetName);
+                    var headRow = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+                    var emailColIdx = headRow.indexOf('email');
+                    var passwordColIdx = headRow.indexOf('password');
+                    var data = sheet.getRange(2, 1, sheet.getLastRow()-1, sheet.getLastColumn()).getValues();
+
+                    var inputEmail = e.parameter.email;
+                    var inputPassword = e.parameter.password;
+                    var loginSuccess = false;
+
+                    // Iterate through data rows to find a match
+                    for (var i = 0; i < data.length; i++) {
+                      var dbEmail = data[i][emailColIdx];
+                      var dbPassword = data[i][passwordColIdx];
+
+                      if (dbEmail === inputEmail && dbPassword === inputPassword) {
+                        loginSuccess = true;
+                        break;
+                      }
+                    }
+
+                    if (loginSuccess) {
+                      return ContentService
+                        .createTextOutput(JSON.stringify({ 'result': 'success', 'message': 'Login successful. Redirecting...' }))
+                        .setMimeType(ContentService.MimeType.JSON);
+                    } else {
+                      return ContentService
+                        .createTextOutput(JSON.stringify({ 'result': 'error', 'message': 'Invalid email or password.' }))
+                        .setMimeType(ContentService.MimeType.JSON);
+                    }
+                  } catch (error) {
+                    return ContentService
+                      .createTextOutput(JSON.stringify({ 'result': 'error', 'message': error.toString() }))
+                      .setMimeType(ContentService.MimeType.JSON);
+                  }
+                }
+                /******************************************/
+
+        // 4.  Deploy > New Deployment > Web App(Me / Anyone) as described previously.
+        //   5.  Paste the new Web App URL below.
+        // */
+
+        // **************** PASTE YOUR GOOGLE SCRIPT WEB APP URL HERE ****************
+        // Example: const scriptURL = 'https://script.google.com/macros/s/AKfycb.../exec'; 
+        const scriptURL = 'YOUR_GOOGLE_SCRIPT_WEB_APP_URL';
+        // **************************************************************************
+
+        const form = document.getElementById('loginForm');
+        const modal = document.getElementById('feedbackModal');
+        const modalBody = document.getElementById('modalBody');
+        const closeModal = document.getElementById('closeModal');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Basic front-end check: is the backend URL set?
+            if (scriptURL === 'YOUR_GOOGLE_SCRIPT_WEB_APP_URL') {
+                showModal('error', '<b>Dev Error:</b> The script URL is not set. Check JS comments and paste your Google Apps Script URL.');
+                return;
+            }
+
+            // Show 'Logging in' modal or loader
+            showModal('loading', 'Checking credentials... <i class="fas fa-spinner fa-spin"></i>');
+
+            // Send form data as a GET request to the Google Script Web App
+            const formData = new FormData(form);
+            const params = new URLSearchParams(formData).toString();
+
+            fetch(`${scriptURL}?${params}`, { method: 'GET' }) // Use GET for simplicity with Apps Script in this manner
+                .then(response => response.json())
+                .then(result => {
+                    if (result.result === 'success') {
+                        // Login success
+                        showModal('success', '<i class="fas fa-check-circle" style="color: #4CAF50; font-size: 2em; margin-bottom: 15px;"></i><br><b>Login Successful!</b><br>Redirecting...');
+                        // In a real app, you would redirect here:
+                        // setTimeout(function() { window.location.href = 'dashboard.html'; }, 2000); 
+                    } else {
+                        // Login error from backend
+                        showModal('error', '<i class="fas fa-times-circle" style="color: #F44336; font-size: 2em; margin-bottom: 15px;"></i><br><b>Error:</b> ' + result.message);
+                    }
+                })
+                .catch(error => {
+                    // Network error
+                    console.error('Submission error:', error);
+                    showModal('error', '<i class="fas fa-exclamation-triangle" style="color: #FFC107; font-size: 2em; margin-bottom: 15px;"></i><br><b>Connection Error:</b> Unable to connect to the server. Try again later.');
+                });
+        });
+
+        // --- Modal Control Function ---
+        function showModal(type, contentHTML) {
+            modalBody.innerHTML = contentHTML;
+            modal.style.display = "flex";
+
+            if (type === 'loading') {
+                closeModal.style.display = 'none'; // Hide close button for loading
+            } else {
+                closeModal.style.display = 'block'; // Show close button for final states
+            }
+        }
+
+        // Close modal logic
+        closeModal.onclick = function () {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+
+</html>

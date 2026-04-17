@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Safety - Live Demo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #121212;
+            --main-panel-bg: rgba(30, 30, 30, 0.9);
+            --text-color: #ffffff;
+            --accent-red: #D32F2F;
+            --accent-blue: #1565C0;
+            --border-color: rgba(100, 100, 100, 0.5);
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Basic Page Structure (for context) */
+        .container {
+            background: var(--main-panel-bg);
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .emergency-btn-group {
+            margin-top: 30px;
+            display: grid;
+            gap: 15px;
+        }
+
+        .btn-emergency {
+            background-color: var(--accent-red);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-emergency:hover {
+            background-color: #B71C1C;
+        }
+
+        /* --- Emergency Overlay CSS --- */
+        #emergency-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            /* Darker backdrop */
+            display: none;
+            /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .overlay-content {
+            background-color: rgba(40, 40, 40, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid var(--accent-red);
+            text-align: center;
+            box-shadow: 0 0 30px rgba(211, 47, 47, 0.5);
+            max-width: 350px;
+            width: 80%;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        #emergency-overlay.active .overlay-content {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .overlay-title {
+            color: var(--accent-red);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Countdown Area */
+        .countdown-wrapper {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 30px auto;
+        }
+
+        /* Simple countdown number with animation */
+        #countdown-timer {
+            font-size: 5rem;
+            font-weight: bold;
+            color: #fff;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulseIn 1s infinite;
+        }
+
+        @keyframes pulseIn {
+            0% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Subtitle/Message */
+        .overlay-subtitle {
+            font-size: 1rem;
+            color: #ccc;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        /* Overlay Buttons */
+        .overlay-btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn-overlay {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-weight: bold;
+        }
+
+        .btn-cancel {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-cancel:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-call-now {
+            background-color: var(--accent-blue);
+            color: white;
+        }
+
+        .btn-call-now:hover {
+            background-color: #0d47a1;
+        }
+
+        /* Status view after call */
+        .status-view {
+            display: none;
+            /* Initially hidden */
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+
+        .fa-phone-alt {
+            margin-right: 10px;
+            color: #28a745;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Raise an Alarm</h1>
+        <p>This is a live demo for context. Hit a button to test the emergency sequence.</p>
+
+        <div class="emergency-btn-group">
+            <button class="btn-emergency" data-type="Medical Emergency">Medical Emergency</button>
+            <button class="btn-emergency" data-type="Fire">Fire</button>
+            <button class="btn-emergency" data-type="Theft">Theft</button>
+            <button class="btn-emergency" data-type="Harassment">Harassment</button>
+        </div>
+    </div>
+
+    <div id="emergency-overlay">
+        <div id="countdown-view" class="overlay-content">
+            <div class="overlay-title">Initiating Alarm</div>
+            <div class="countdown-wrapper">
+                <span id="countdown-timer">5</span>
+            </div>
+            <p id="emergency-details-text" class="overlay-subtitle">A 'Medical Emergency' alarm is about to be sent.
+                Campus authorities will be alerted immediately. Confirm or cancel.</p>
+            <div class="overlay-btns">
+                <button class="btn-overlay btn-cancel" onclick="cancelAlarm()">Cancel</button>
+                <button class="btn-overlay btn-call-now" onclick="triggerImmediateCall()">Confirm & Call</button>
+            </div>
+        </div>
+
+        <div id="call-status-view" class="overlay-content status-view">
+            <div class="overlay-title" style="color: #28a745">ALERT SENT</div>
+            <i class="fas fa-phone-alt fa-3x" style="margin-bottom: 20px;"></i>
+            <p id="status-message">Authorities have been notified. Please stay calm and remain at your location.</p>
+            <button class="btn-overlay btn-cancel" onclick="cancelAlarm()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // JS: Controlling the Emergency Overlay
+
+        // HTML elements to manipulate
+        const overlay = document.getElementById('emergency-overlay');
+        const countdownView = document.getElementById('countdown-view');
+        const timerSpan = document.getElementById('countdown-timer');
+        const callStatusView = document.getElementById('call-status-view');
+        const emergencyDetailsText = document.getElementById('emergency-details-text');
+
+        // Configuration
+        const countdownTime = 5; // seconds
+        let countdownValue = countdownTime;
+        let countdownInterval; // Reference to the interval
+
+        // Attach listeners to context buttons
+        const emrgBtns = document.querySelectorAll('.btn-emergency');
+        emrgBtns.forEach(btn => {
+            btn.addEventListener('click', function () {
+                // Get the type of emergency for the message
+                const emrgType = this.getAttribute('data-type');
+                startCountdown(emrgType);
+            });
+        });
+
+        // Function: Start the sequence
+        function startCountdown(emergencyType) {
+            // Update the text to match the situation
+            emergencyDetailsText.innerText = `A '${emergencyType}' alarm is about to be sent. Campus authorities will be alerted immediately. Confirm or cancel.`;
+
+            // Reset and Show Overlay
+            countdownValue = countdownTime;
+            timerSpan.innerText = countdownValue;
+
+            // Re-show countdown view, hide status view
+            countdownView.style.display = "block";
+            callStatusView.style.display = "none";
+            overlay.style.display = "flex";
+
+            // Trigger animation class
+            setTimeout(() => overlay.classList.add('active'), 10);
+
+            // Clear any existing interval
+            if (countdownInterval) clearInterval(countdownInterval);
+
+            // Define and Start Interval
+            countdownInterval = setInterval(() => {
+                countdownValue--;
+
+                if (countdownValue > 0) {
+                    timerSpan.innerText = countdownValue;
+                    // Simple animation reset on each second (already pulsed by CSS)
+                } else {
+                    // Time's up
+                    clearInterval(countdownInterval);
+                    timerSpan.innerText = "!"; // End state
+                    finalizeAlarm(); // Complete the alarm process
+                }
+            }, 1000); // Check every second
+        }
+
+        // Function: Handle cancellation (user hits cancel or clicks background)
+        function cancelAlarm() {
+            // Clear the interval to prevent auto-call
+            if (countdownInterval) clearInterval(countdownInterval);
+
+            // Hide the overlay
+            overlay.classList.remove('active');
+            setTimeout(() => overlay.style.display = "none", 300); // Wait for transition
+
+            // Reset for next use
+            countdownValue = countdownTime;
+            timerSpan.innerText = countdownValue;
+        }
+
+        // Function: Trigger immediate call (skip countdown)
+        function triggerImmediateCall() {
+            // Stop the countdown
+            if (countdownInterval) clearInterval(countdownInterval);
+            finalizeAlarm(); // Jump to final step
+        }
+
+        // Function: The final "Complete" step - Alerts authorities
+        function finalizeAlarm() {
+            console.log("ALERT SENT TO CAMPUS AUTHORITIES");
+            // Here you would add code to send the signal to your backend/emergency services.
+
+            // Update Overlay to show final status
+            countdownView.style.display = "none";
+            callStatusView.style.display = "block";
+        }
+
+        // Close on backdrop click
+        overlay.onclick = function (event) {
+            if (event.target == overlay) {
+                cancelAlarm();
+            }
+        }
+    </script>
+</body>
+
+</html>

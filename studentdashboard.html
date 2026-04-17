@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Safety Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --card-bg: #181818;
+            --sidebar-bg: #121212;
+            --accent-blue: #007bff;
+            --text-main: #ffffff;
+            --text-dim: #999999;
+            --border-color: #2a2a2a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 250px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            padding-top: 30px;
+        }
+
+        .nav-link {
+            padding: 18px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .nav-link.active {
+            color: var(--text-main);
+            background: rgba(0, 123, 255, 0.1);
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        /* Content Area */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .welcome-header {
+            margin-bottom: 40px;
+        }
+
+        .welcome-header h1 {
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        .welcome-header p {
+            color: var(--text-dim);
+            margin-top: 5px;
+        }
+
+        /* Statistics */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-label {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        /* Table Area */
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-container {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 18px;
+            background-color: rgba(255, 255, 255, 0.02);
+            color: var(--text-dim);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        td {
+            padding: 18px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        .status-pill {
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-resolved {
+            background: rgba(40, 167, 69, 0.15);
+            color: #28a745;
+        }
+
+        .status-pending {
+            background: rgba(255, 193, 7, 0.15);
+            color: #ffc107;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <nav>
+            <a href="#" class="nav-link active"><i class="fas fa-columns"></i> Dashboard</a>
+            <a href="#" class="nav-link"><i class="fas fa-clipboard-list"></i> My Reports</a>
+            <a href="#" class="nav-link"><i class="fas fa-shield-alt"></i> Safety Info</a>
+            <a href="#" class="nav-link"><i class="fas fa-phone-alt"></i> Emergency Contacts</a>
+            <a href="#" class="nav-link"><i class="fas fa-user-circle"></i> Profile Settings</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="welcome-header">
+            <h1>Student Dashboard</h1>
+            <p>Monitor your reported concerns and campus safety status.</p>
+        </header>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <span class="stat-label">Issues Reported</span>
+                <span class="stat-value">04</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Successfully Resolved</span>
+                <span class="stat-value">03</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Account Status</span>
+                <span class="stat-value" style="color: #28a745; font-size: 1.5rem; margin-top: 18px;">Verified</span>
+            </div>
+        </div>
+
+        <h2 class="section-title">Your Recent Reports</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Type of Issue</th>
+                        <th>Location</th>
+                        <th>Current Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>12 April 2026</td>
+                        <td>Unsafe Lighting</td>
+                        <td>Parking Lot B</td>
+                        <td><span class="status-pill status-resolved">Resolved</span></td>
+                    </tr>
+                    <tr>
+                        <td>08 April 2026</td>
+                        <td>Vandalism</td>
+                        <td>Library North Wing</td>
+                        <td><span class="status-pill status-resolved">Resolved</span></td>
+                    </tr>
+                    <tr>
+                        <td>15 April 2026</td>
+                        <td>Bullying</td>
+                        <td>Main Cafeteria</td>
+                        <td><span class="status-pill status-pending">Under Investigation</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+</body>
+
+</html>

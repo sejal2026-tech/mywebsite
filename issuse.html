@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Safety - Raise an Issue</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --panel-bg: rgba(30, 30, 30, 0.95);
+            /* Main dark panel */
+            --form-bg: rgba(20, 20, 20, 0.7);
+            /* Even darker form area */
+            --text-color: #ffffff;
+            --input-bg: rgba(50, 50, 50, 0.8);
+            --border-color: rgba(100, 100, 100, 0.5);
+            --accent-color: #0066cc;
+            /* Blue for the Submit button */
+            --focus-glow: 0 0 10px rgba(0, 102, 204, 0.6);
+            --icon-color: #a0a0a0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Placeholder background image. You must set a real URL or path. */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('imgcol.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        .issue-container {
+            background: var(--panel-bg);
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 650px;
+            /* Adjust max-width as needed */
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 5px;
+            font-size: 2.2rem;
+        }
+
+        .subtitle {
+            margin-bottom: 30px;
+            color: #ccc;
+            font-size: 1rem;
+        }
+
+        .issue-form-area {
+            background-color: var(--form-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 25px;
+        }
+
+        label {
+            margin-bottom: 8px;
+            font-size: 1rem;
+            color: #ddd;
+        }
+
+        /* Input specific layout, grouping icon and input */
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            color: var(--icon-color);
+            pointer-events: none;
+            font-size: 1.1rem;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            /* Extra padding for icon */
+            box-sizing: border-box;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--text-color);
+            font-size: 1rem;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+
+        /* Textarea specific style, less padding-left than an input with an icon */
+        textarea {
+            padding: 15px;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Custom dropdown arrow for select */
+        select {
+            background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%);
+            background-position: calc(100% - 20px) calc(1em + 5px), calc(100% - 15px) calc(1em + 5px);
+            background-size: 5px 5px, 5px 5px;
+            background-repeat: no-repeat;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: var(--focus-glow);
+        }
+
+        /* Sub-info text for fields */
+        .field-info {
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        /* Attachment area */
+        .attachment-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            color: #ccc;
+            margin-top: -10px;
+            /* Pull up closer to description */
+            margin-bottom: 15px;
+        }
+
+        .add-attachment {
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .attachment-limits {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background: #0055aa;
+        }
+
+        /* Confidentiality statement */
+        .confidential-note {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #999;
+            margin-top: 15px;
+            margin-bottom: 0;
+        }
+
+        /* Basic modal styles for feedback */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #2a2a2a;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            color: #eee;
+        }
+
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-modal:hover {
+            color: #fff;
+        }
+
+        /* Placeholder style */
+        ::placeholder {
+            color: #777;
+            opacity: 1;
+        }
+
+        /* Responsiveness for small screens */
+        @media screen and (max-width: 650px) {
+            .issue-container {
+                padding: 25px;
+                margin: 20px;
+            }
+
+            .issue-form-area {
+                padding: 15px;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .btn-submit {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="issue-container">
+        <h2>Raise an Issue</h2>
+        <p class="subtitle">Report any non-emergency concerns.</p>
+
+        <form id="issueForm">
+            <div class="issue-form-area">
+                <div class="form-group">
+                    <label for="issueType">Type of Issue</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-exclamation-triangle input-icon"></i>
+                        <select id="issueType" name="issueType" required>
+                            <option value="" disabled selected>Select issue type</option>
+                            <option value="Harassment">Harassment</option>
+                            <option value="Bullying">Bullying</option>
+                            <option value="Vandalism">Vandalism</option>
+                            <option value="Unsafe Area">Unsafe Area</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <textarea id="issueDescription" name="issueDescription"
+                        placeholder="Briefly explain the situation or what you encountered..." required
+                        minlength="10"></textarea>
+                </div>
+
+                <div class="attachment-section">
+                    <label class="add-attachment" for="attachments">
+                        <i class="fas fa-plus"></i> Add Attachment (Optional)
+                    </label>
+                    <input type="file" id="attachments" name="attachments" multiple style="display:none;">
+                    <div class="attachment-limits">Max: 3 attachments, total size: 25 MB <i
+                            class="fas fa-info-circle"></i></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Where Did It Occur?</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-map-marker-alt input-icon"></i>
+                        <input type="text" id="location" name="location"
+                            placeholder="Enter location (building, area, etc.)" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="facultyMember">Tag Faculty</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user-tag input-icon"></i>
+                        <select id="facultyMember" name="facultyMember">
+                            <option value="" disabled selected>Select faculty member</option>
+                            <option value="N.B.Gurule">N.B.Gurule</option>
+                            <option value="P.J.Pawar">P.J.Pawar</option>
+                        </select>
+                    </div>
+                    <div class="field-info">Select a faculty member to address this issue.</div>
+                </div>
+
+                <button type="submit" class="btn-submit">Submit Issue</button>
+            </div>
+
+            <p class="confidential-note">Your report will remain confidential.</p>
+        </form>
+    </div>
+
+    <div id="feedbackModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div id="modalBody">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Backend Connection and Temporary Backend Setup ---
+        /*
+          Backend Setup for Issue Tracking:
+          1.  Create a new Google Sheet.
+          2.  Name the header row (first row) with matches for form name attributes.
+              REQUIRED HEADERS: 'timestamp', 'issueType', 'issueDescription', 'location', 'facultyMember', 'attachments' (as URLs).
+          3.  Paste the following Apps Script (Extensions > Apps Script).
+              Note: This is more complex because it handles files. We store files on Google Drive
+              and put their shareable URLs into the sheet.
+
+                /******************************************
+                var sheetName = 'Sheet1'; // Name of sheet tab
+                var parentFolderId = 'YOUR_GOOGLE_DRIVE_FOLDER_ID'; // Folder to store attachments
+
+                function doPost(e) {
+                  try {
+                    // 1. Setup/Access Sheets
+                    var ss = SpreadsheetApp.getActiveSpreadsheet();
+                    var sheet = ss.getSheetByName(sheetName);
+                    if (!sheet) {
+                      return ContentService.createTextOutput(JSON.stringify({'result': 'error', 'message': 'Sheet not found.'})).setMimeType(ContentService.MimeType.JSON);
+                    }
+                    var headRow = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+                    var nextRow = sheet.getLastRow() + 1;
+
+                    // 2. Handle Attachments (Google Drive upload)
+                    var parentFolder = DriveApp.getFolderById(parentFolderId);
+                    var newFolderName = 'IssueReports_' + nextRow + '_' + e.parameter.issueType.replace(/ /g,'_');
+                    var newFolder = parentFolder.createFolder(newFolderName);
+                    var fileUrls = [];
+
+                    if (e.parameters.attachments) {
+                      for (var i = 0; i < e.parameters.attachments.length; i++) {
+                        var contentType = e.parameters.attachment_mime[i]; // Expecting 'attachment_mime' param from form
+                        var base64File = e.parameters.attachments[i]; // Expecting 'attachments' param as base64 string
+                        var fileName = e.parameters.attachment_name[i]; // Expecting 'attachment_name' param from form
+                        
+                        var decodedFile = Utilities.base64Decode(base64File);
+                        var blob = Utilities.newBlob(decodedFile, contentType, fileName);
+                        var file = newFolder.createFile(blob);
+                        file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+                        fileUrls.push(file.getUrl());
+                      }
+                    }
+
+                    // 3. Prepare Sheet Row Data
+                    var rowData = [];
+                    for (var i = 0; i < headRow.length; i++) {
+                      var key = headRow[i];
+                      if (key === 'timestamp') {
+                        rowData.push(new Date());
+                      } else if (key === 'attachments') {
+                        rowData.push(fileUrls.join(', ')); // Store as comma-separated URLs
+                      } else {
+                        rowData.push(e.parameter[key] || '');
+                      }
+                    }
+
+                    // 4. Append to Sheet
+                    sheet.appendRow(rowData);
+
+                    return ContentService
+                      .createTextOutput(JSON.stringify({ 'result': 'success', 'message': 'Issue reported successfully.' }))
+                      .setMimeType(ContentService.MimeType.JSON);
+
+                  } catch (error) {
+                    return ContentService
+                      .createTextOutput(JSON.stringify({ 'result': 'error', 'message': error.toString() }))
+                      .setMimeType(ContentService.MimeType.JSON);
+                  }
+                }
+                /******************************************/
+
+        // 4.  Get a Google Drive Folder ID: Create a folder in Drive and copy its ID from the URL.Paste into 'parentFolderId' in script.
+        //   5.  Deploy > New Deployment > Web App(Me / Anyone).
+        //   6.  Paste the new Web App URL below.
+        // */
+
+        // **************** PASTE YOUR GOOGLE SCRIPT WEB APP URL HERE ****************
+        const scriptURL = 'YOUR_GOOGLE_SCRIPT_WEB_APP_URL';
+        // **************************************************************************
+
+        const form = document.getElementById('issueForm');
+        const fileInput = document.getElementById('attachments');
+        const modal = document.getElementById('feedbackModal');
+        const modalBody = document.getElementById('modalBody');
+        const closeModal = document.getElementById('closeModal');
+
+        // File handling: Add files as base64 strings to the FormData object
+        // NOTE: This can be memory-intensive for large files.
+        const addFilesToBase64 = async (formData, files) => {
+            const filesData = await Promise.all(
+                Array.from(files).map(file => new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve({
+                        name: file.name,
+                        mimeType: file.type,
+                        base64: reader.result.split(',')[1] // Extract base64 part
+                    });
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                }))
+            );
+            filesData.forEach(file => {
+                formData.append('attachments[]', file.base64); // Send as array
+                formData.append('attachment_name[]', file.name);
+                formData.append('attachment_mime[]', file.mimeType);
+            });
+        };
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault(); // Prevent page reload
+
+            // Basic front-end check: is the backend URL set?
+            if (scriptURL === 'YOUR_GOOGLE_SCRIPT_WEB_APP_URL') {
+                showModal('error', '<b>Dev Error:</b> The script URL is not set. Check JS comments and paste your Google Apps Script URL.');
+                return;
+            }
+
+            // Optional: Basic file limit check on client side
+            const files = fileInput.files;
+            if (files.length > 3) {
+                showModal('error', 'Maximum of 3 attachments allowed.');
+                return;
+            }
+            // Add other checks (e.g., total size) here if needed
+
+            // Show 'Submitting' modal
+            showModal('loading', 'Submitting your report... <i class="fas fa-spinner fa-spin"></i>');
+
+            const formData = new FormData(form);
+            // Wait for files to be processed to base64
+            await addFilesToBase64(formData, files);
+
+            // Fetch uses POST to send file data
+            fetch(scriptURL, { method: 'POST', body: formData })
+                .then(response => response.json())
+                .then(result => {
+                    if (result.result === 'success') {
+                        // Success feedback
+                        showModal('success', '<i class="fas fa-check-circle" style="color: #4CAF50; font-size: 2em; margin-bottom: 15px;"></i><br><b>Issue Reported!</b><br>Thank you. Your report has been submitted and will remain confidential.');
+                        form.reset(); // Clear the form
+                    } else {
+                        // Error feedback from backend
+                        showModal('error', '<i class="fas fa-times-circle" style="color: #F44336; font-size: 2em; margin-bottom: 15px;"></i><br><b>Error:</b> ' + result.message);
+                    }
+                })
+                .catch(error => {
+                    // Network error
+                    console.error('Submission error:', error);
+                    showModal('error', '<i class="fas fa-exclamation-triangle" style="color: #FFC107; font-size: 2em; margin-bottom: 15px;"></i><br><b>Connection Error:</b> Unable to connect to the server. Please try again later.');
+                });
+        });
+
+        // --- Modal Control Function ---
+        function showModal(type, contentHTML) {
+            modalBody.innerHTML = contentHTML;
+            modal.style.display = "flex";
+
+            if (type === 'loading') {
+                closeModal.style.display = 'none'; // Hide close button for loading
+            } else {
+                closeModal.style.display = 'block'; // Show close button for final states
+            }
+        }
+
+        // Close modal logic
+        closeModal.onclick = function () {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+
+</html>

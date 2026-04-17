@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Safety & Response System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            color: white;
+            background-color: #121212;
+            /* Dark theme based on image */
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: #1a1a1a;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 24px;
+        }
+
+        .site-title {
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            font-size: 0.9em;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 1;
+        }
+
+        .user-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .btn-user {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        main {
+            padding: 50px;
+        }
+
+        .hero-section {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.8)), url('imgcol.jpg');
+            /* Placeholder, needs actual image */
+            background-size: cover;
+            background-position: center;
+            padding: 80px 50px;
+            border-radius: 10px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 50px;
+        }
+
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-title {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-report {
+            background-color: #D32F2F;
+            /* Red */
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-guidelines {
+            background-color: #1565C0;
+            /* Blue */
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .emergency-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .emergency-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .emergency-item i {
+            font-size: 1.2em;
+        }
+
+        .emergency-medical {
+            background-color: #D32F2F;
+        }
+
+        .emergency-harassment {
+            background-color: #FBC02D;
+            color: #121212;
+        }
+
+        /* Yellow, dark text */
+        .emergency-fire {
+            background-color: #D84315;
+        }
+
+        .emergency-theft {
+            background-color: #424242;
+        }
+
+        .emergency-accident {
+            background-color: #1976D2;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background-color: #1a1a1a;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .call-btns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .btn-call {
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-security {
+            background-color: #1565C0;
+            color: white;
+        }
+
+        .btn-medical {
+            background-color: #D32F2F;
+            color: white;
+        }
+
+        .btn-fire {
+            background-color: #D84315;
+            color: white;
+        }
+
+        @media (max-width: 900px) {
+
+            .hero-section,
+            .feature-grid,
+            .call-btns {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-section">
+            <i class="fas fa-shield-alt logo-icon"></i>
+            <span class="site-title">Campus Safety</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="landingpage.html">Home</a></li>
+                <li><a href="issuse.html">Report Issue</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="studentdashboard.html">My Dashboard</a></li>
+                <li><a href="signup.html">Signup</a></li>
+            </ul>
+        </nav>
+        <div class="user-controls">
+            <button class="btn-login">
+                <a href="login.html">Login</a>
+            </button>
+            <button id="user-btn" class="btn-user"></button>
+        </div>
+    </header>
+
+    <main>
+        <div class=" hero-section">
+            <div class="hero-text">
+                <h1 class="hero-title">Campus Safety & Response System</h1>
+                <p class="hero-subtitle">Report concerns. Stay informed. Stay safe.</p>
+                <div class="hero-btns">
+                    <button class="btn-report"><a href="issuse.html">Report Issue</a></button>
+                    <button class="btn-guidelines"><a href="#">Learn Safety Guidelines</a></button>
+                </div>
+            </div>
+            <div class="emergency-grid">
+                <a href="sos.html" class="emergency-item emergency-medical"><i class="fas fa-heartbeat"></i> ❤️
+                    Medical
+                    Emergency</a>
+                <a href="sos.html" class="emergency-item emergency-harassment"><i
+                        class="fas fa-exclamation-triangle"></i> ⚠️
+                    Harassment</a>
+                <a href="sos.html" class="emergency-item emergency-fire"><i class="fas fa-fire"></i> 🔥 Fire</a>
+                <a href="sos.html" class="emergency-item emergency-theft"><i class="fas fa-gavel"></i> 🔨 Theft</a>
+                <a href="sos.html" class="emergency-item emergency-accident"><i class="fas fa-car-crash"></i> 🚗
+                    Accident</a>
+            </div>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Your Safety is Our Priority</h3>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚩</div>
+                <h3>Together, We Create a Safer Campus</h3>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3>Be Alert, Be Prepared, Be Empowered</h3>
+            </div>
+        </div>
+
+        <div class="call-btns">
+            <a href="sos.html" class="btn-call btn-security">🛡️ Call Security</a>
+            <a href="sos.html" class="btn-call btn-medical">❤️ Call Medical</a>
+            <a href="sos.html" class="btn-call btn-fire">🔥 Call Fire Dept</a>
+        </div>
+    </main>
+
+    <script>
+        // Placeholder dynamic name. In a real app, this would come from a session or cookie.
+        let currentUser = "Sejal";
+
+        // Initial setup for the user button text
+        function updateUserName(name) {
+            const userBtn = document.getElementById('user-btn');
+            if (name) {
+                userBtn.textContent = name;
+                userBtn.style.display = 'block'; // Ensure it's visible if hidden
+            } else {
+                // If no user, maybe show 'Guest' or hide
+                userBtn.textContent = 'Guest';
+                userBtn.style.display = 'none'; // Or hide, based on preference
+            }
+        }
+
+        // Call the function on load with the default name
+        updateUserName(currentUser);
+
+        // --- Functions for user interaction ---
+
+        function loginPrompt() {
+            // Very basic login simulation
+            let name = prompt("Enter your name to 'log in':");
+            if (name) {
+                currentUser = name;
+                updateUserName(currentUser);
+                alert("Welcome, " + name + "! (Logged in)");
+                // -> Future step: Set a session/cookie, handle backend interaction
+            }
+        }
+
+        function userPrompt() {
+            // Prompt options when clicking the user name
+            let action = prompt("Options for " + currentUser + ":\n1. Sign Out\nType '1' to sign out.");
+            if (action === '1') {
+                currentUser = null;
+                updateUserName(null);
+                alert("Signed out.");
+                // -> Future step: Clear session/cookie, redirect if needed
+            }
+        }
+
+        // --- Future Backend Integration (Data Collection & Google Sheets) ---
+
+        // Example: Track an emergency button click
+        function trackEmergencyClick(type) {
+            console.log("Emergency Clicked: " + type + " by user: " + currentUser);
+
+            // To send data to Google Sheets:
+            // 1. You will need a Google Script Web App URL.
+            // 2. Prepare the data payload (user name, event type, timestamp, etc.)
+
+            /* Example using fetch (requires your backend to be set up)
+            fetch('YOUR_GOOGLE_SCRIPT_WEB_APP_URL', {
+                method: 'POST',
+                mode: 'no-cors', // Important for cross-domain requests
+                body: JSON.stringify({
+                    user: currentUser,
+                    event: 'Emergency Click',
+                    details: type,
+                    timestamp: new Date().toISOString()
+                })
+            })
+            .then(response => console.log('Data sent to backend', response))
+            .catch(error => console.error('Error:', error));
+            */
+        }
+
+        // Example: Add click listeners to emergency buttons for tracking
+        const emergencyItems = document.querySelectorAll('.emergency-item');
+        emergencyItems.forEach(item => {
+            item.addEventListener('click', function (e) {
+                // e.preventDefault(); // Uncomment if you don't want the link to navigate yet
+                let type = this.textContent.trim();
+                trackEmergencyClick(type);
+                // Then, in a real app, maybe navigate or open a detailed form
+            });
+        });
+
+    </script>
+    <script src="https://kit.fontawesome.com/your-font-awesome-kit.js" crossorigin="anonymous"></script>
+</body>
+
+</html>
